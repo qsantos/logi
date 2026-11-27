@@ -11,7 +11,8 @@ const CHANGE_HOST: u16 = 0x1814;
 // AORUS FI32U, found by serial so it survives i2c bus renumbering and works on any host
 const MONITOR_SN: &str = "23430B003207";
 const INPUT_DP: u8 = 0x0f;
-const INPUT_USB_C: u8 = 0x10;
+// MCCS standard value; the monitor leaves it out of its capabilities string, as it does USB-C (0x10)
+const INPUT_HDMI_2: u8 = 0x12;
 
 // DDC/CI: the monitor listens at 0x37, requests carry the host address 0x51, and checksums are
 // seeded with the address the bytes travel to
@@ -112,7 +113,7 @@ fn run(path: &str, host: Option<u8>) -> std::io::Result<()> {
 fn input_for_host(host: u8) -> Option<u8> {
     match host {
         1 => Some(INPUT_DP),
-        2 => Some(INPUT_USB_C),
+        2 => Some(INPUT_HDMI_2),
         _ => None,
     }
 }
@@ -120,7 +121,7 @@ fn input_for_host(host: u8) -> Option<u8> {
 fn host_for_input(input: u8) -> Option<u8> {
     match input {
         INPUT_DP => Some(1),
-        INPUT_USB_C => Some(2),
+        INPUT_HDMI_2 => Some(2),
         _ => None,
     }
 }
